@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Skill Gap Analysis | PMIS Internship Recommender</title>
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <div id="page-content" class="hidden">
+    <div id="single-gap" class="card hidden" style="margin-bottom:1rem"></div>
+    <div id="gap-body"></div>
+    <div class="card" id="simulator">
+      <h3>What-if simulator</h3>
+      <p class="muted small">Choose skills you plan to learn. The engine re-runs your recommendations as if you already had them.</p>
+      <div class="skill-input">
+        <input id="sim-input" list="sim-list" placeholder="e.g. Power BI, Statistics">
+        <datalist id="sim-list"></datalist>
+        <button class="btn btn-outline" type="button" id="sim-add">Add</button>
+        <button class="btn btn-primary" type="button" id="sim-run">Simulate</button>
+      </div>
+      <div id="sim-skills" class="chips" style="margin-top:.7rem"></div>
+      <div id="sim-result"></div>
+    </div>
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/skill-gap.js"></script>
+</body>
+</html>

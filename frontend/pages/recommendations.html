@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Recommendations | PMIS Internship Recommender</title>
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <div id="page-content" class="hidden">
+    <div class="card-header">
+      <div>
+        <h2 style="margin:0">Your AI-ranked internships</h2>
+        <p class="muted small" style="margin:0">Eligibility check &rarr; NLP skill match &rarr; weighted ranking &rarr; explanation</p>
+      </div>
+      <label class="small" style="display:flex;align-items:center;gap:.5rem">Show
+        <select id="top-n" style="width:auto">
+          <option value="5">Top 5</option><option value="10" selected>Top 10</option><option value="20">Top 20</option>
+        </select></label>
+    </div>
+    <div id="rec-info"></div>
+    <div id="rec-list" class="rec-list"></div>
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/recommendations.js"></script>
+</body>
+</html>

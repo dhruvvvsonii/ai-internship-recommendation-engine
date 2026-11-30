@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Profile | PMIS Internship Recommender</title>
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <div id="page-content" class="hidden">
+    <div id="welcome" class="alert info hidden">Welcome! Fill in your profile so the engine can check your eligibility and recommend internships.</div>
+    <div class="card" style="margin-bottom:1rem">
+      <div class="card-header" style="margin-bottom:.5rem"><h3>Profile completeness</h3><b id="completeness-text">0%</b></div>
+      <div id="completeness-bar"></div>
+    </div>
+    <div class="grid-2">
+      <form id="profile-form" novalidate>
+        <div class="card form-section">
+          <h3>1. Personal details</h3>
+          <div class="form-grid">
+            <div class="form-group"><label for="date_of_birth">Date of birth *</label><input type="date" id="date_of_birth" name="date_of_birth"></div>
+            <div class="form-group"><label for="gender">Gender</label>
+              <select id="gender" name="gender"><option value="">Select</option><option>Female</option><option>Male</option><option>Other</option><option>Prefer not to say</option></select></div>
+            <div class="form-group"><label for="phone">Mobile number</label><input id="phone" name="phone" inputmode="numeric" maxlength="10" placeholder="10 digits"></div>
+            <div class="form-group"><label for="state">Home state</label><select id="state" name="state"></select></div>
+            <div class="form-group"><label for="district">Home district / city</label><input id="district" name="district" placeholder="e.g. Indore"></div>
+          </div>
+        </div>
+
+        <div class="card form-section">
+          <h3>2. Education</h3>
+          <div class="form-grid">
+            <div class="form-group"><label for="highest_qualification">Highest qualification *</label><select id="highest_qualification" name="highest_qualification"></select></div>
+            <div class="form-group"><label for="degree">Degree (if graduate)</label><select id="degree" name="degree"></select></div>
+            <div class="form-group"><label for="institute_name">Institute name</label><input id="institute_name" name="institute_name"></div>
+            <div class="form-group"><label for="institute_type">Institute type</label><select id="institute_type" name="institute_type"></select></div>
+            <div class="form-group"><label for="professional_qualification">Professional qualification</label><select id="professional_qualification" name="professional_qualification"></select></div>
+            <div class="form-group full">
+              <label class="check"><input type="checkbox" name="in_full_time_education" id="in_full_time_education"> I am currently in full-time education</label>
+              <label class="check"><input type="checkbox" name="is_final_year" id="is_final_year"> I am in the final year of my course</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="card form-section">
+          <h3>3. Eligibility declarations</h3>
+          <div class="form-grid">
+            <div class="form-group"><label for="family_income">Annual family income (Rs) *</label>
+              <input type="number" id="family_income" name="family_income" min="0" step="1000" placeholder="e.g. 450000">
+              <span class="hint">Family = self, parents and spouse</span></div>
+            <div class="form-group full">
+              <label class="check"><input type="checkbox" name="is_indian_citizen" id="is_indian_citizen" checked> I am an Indian citizen</label>
+              <label class="check"><input type="checkbox" name="in_full_time_employment" id="in_full_time_employment"> I am in full-time employment</label>
+              <label class="check"><input type="checkbox" name="family_govt_employee" id="family_govt_employee"> A family member is a permanent / regular government employee</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="card form-section">
+          <h3>4. Skills</h3>
+          <div class="form-group">
+            <label for="skill-input">Add skills</label>
+            <div class="skill-input">
+              <input id="skill-input" list="skill-list" placeholder="Type a skill, e.g. MS Excel, Python, Welding">
+              <datalist id="skill-list"></datalist>
+              <button type="button" class="btn btn-outline" id="add-skill">Add</button>
+            </div>
+          </div>
+          <div id="skills-box" class="chips" style="margin:.7rem 0 1rem"></div>
+          <div class="form-group">
+            <label for="resume_text">Paste your resume or describe your experience <span class="hint">(our NLP finds the skills for you)</span></label>
+            <textarea id="resume_text" name="resume_text" placeholder="e.g. I completed a 3-month course in Tally and GST, worked on Excel reports and can speak Hindi and English."></textarea>
+            <div><button type="button" class="btn btn-outline btn-sm" id="extract-btn">Extract skills with AI</button></div>
+          </div>
+        </div>
+
+        <div class="card form-section">
+          <h3>5. Interests &amp; preferences</h3>
+          <div class="form-group"><label for="interests">What kind of work interests you?</label>
+            <textarea id="interests" name="interests" placeholder="e.g. data analysis, banking, working with customers"></textarea></div>
+          <div class="form-group" style="margin-top:1rem"><label>Preferred sectors</label><div class="check-grid" id="sector-boxes"></div></div>
+          <div class="form-group" style="margin-top:1rem"><label>Preferred states</label><div class="check-grid" id="location-boxes"></div></div>
+          <label class="check" style="margin-top:1rem"><input type="checkbox" name="willing_to_relocate" id="willing_to_relocate" checked> I am willing to relocate for an internship</label>
+        </div>
+
+        <div class="sticky-save">
+          <button class="btn btn-primary" type="submit" id="save-btn">Save profile</button>
+        </div>
+      </form>
+
+      <div class="card" style="position:sticky;top:80px">
+        <h3>PM Internship Scheme eligibility</h3>
+        <div id="eligibility-box"><p class="muted">Save your profile to check eligibility.</p></div>
+        <p class="hint" style="margin-top:1rem">Rules: age 21-24 (or 18-25 for final-year students), family income up to Rs 8 lakh,
+          no permanent government employee in the family, not in full-time employment, and no IIT/IIM/NLU/IISER/NID/IIIT degree
+          or CA/CMA/CS/MBBS/BDS/MBA/master's qualification. Always confirm on the official portal.</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/profile.js"></script>
+</body>
+</html>

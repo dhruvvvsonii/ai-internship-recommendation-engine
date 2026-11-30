@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI-based Internship Recommendation Engine | PM Internship Scheme</title>
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <nav class="public-nav">
+    <a class="brand" href="index.html" style="text-decoration:none"><span class="brand-logo"></span>PMIS Internship Recommender</a>
+    <div style="display:flex;gap:.5rem" id="nav-actions">
+      <a class="btn btn-outline btn-sm" href="pages/login.html">Log in</a>
+      <a class="btn btn-accent btn-sm" href="pages/register.html">Register</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <span class="tag">PM Internship Scheme &middot; Ministry of Corporate Affairs</span>
+    <h1>Find the right internship with AI, not guesswork</h1>
+    <p>Our recommendation engine checks your scheme eligibility, understands your skills with NLP, ranks internships
+      by how well they fit you, explains every match, and shows exactly which skills to learn next.</p>
+    <div class="hero-actions">
+      <a class="btn btn-accent" href="pages/register.html">Get my recommendations</a>
+      <a class="btn btn-outline" href="pages/login.html">I already have an account</a>
+    </div>
+  </header>
+
+  <section class="section">
+    <h2>How the engine works</h2>
+    <p class="muted">Every recommendation passes through the same transparent pipeline.</p>
+    <div class="pipeline" style="margin-top:1rem">
+      <span class="step">1. Eligibility engine</span><span class="arrow">&rarr;</span>
+      <span class="step">2. NLP skill extraction</span><span class="arrow">&rarr;</span>
+      <span class="step">3. Hybrid AI ranking</span><span class="arrow">&rarr;</span>
+      <span class="step">4. Explainability</span><span class="arrow">&rarr;</span>
+      <span class="step">5. Skill-gap analysis</span>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="feature-grid">
+      <div class="card feature"><div class="icon">&#10003;</div><h3>Eligibility check</h3>
+        <p class="muted">Instantly checks age, family income, education and other scheme rules before showing internships.</p></div>
+      <div class="card feature"><div class="icon">&#9998;</div><h3>NLP skill extraction</h3>
+        <p class="muted">Paste your resume in plain language and the engine finds your skills, even if you write "MS-Excel" or "Tally ERP 9".</p></div>
+      <div class="card feature"><div class="icon">&#9733;</div><h3>Smart ranking</h3>
+        <p class="muted">Combines skill match, TF-IDF text similarity, location and sector preferences into one match score.</p></div>
+      <div class="card feature"><div class="icon">?</div><h3>Explainable results</h3>
+        <p class="muted">Every recommendation says why it was suggested and how the score was calculated.</p></div>
+      <div class="card feature"><div class="icon">&#9650;</div><h3>Skill-gap analysis</h3>
+        <p class="muted">See the skills that unlock the most internships, a week-by-week learning path and free courses.</p></div>
+      <div class="card feature"><div class="icon">&#8634;</div><h3>What-if simulator</h3>
+        <p class="muted">Try "If I learn Power BI..." and see how your recommendations change before you start learning.</p></div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    Academic major project. Internship listings in this demo are sample data with fictional companies.
+    For official information and applications visit the PM Internship Scheme portal (pminternship.mca.gov.in).
+  </footer>
+
+  <script>
+    // If already logged in, offer the dashboard instead of log in / register
+    if (localStorage.getItem("pmis_token")) {
+      document.getElementById("nav-actions").innerHTML =
+        '<a class="btn btn-primary btn-sm" href="pages/dashboard.html">Go to dashboard</a>';
+    }
+  </script>
+</body>
+</html>
