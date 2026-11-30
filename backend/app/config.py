@@ -23,7 +23,11 @@ _load_dotenv()
 DATABASE_URL = os.getenv("DATABASE_URL", "sqlite:///./pmis.db")
 # Some hosts give URLs starting with "postgres://"; SQLAlchemy needs "postgresql://"
 if DATABASE_URL.startswith("postgres://"):
-    DATABASE_URL = "postgresql://" + DATABASE_URL[len("postgres://"):]
+    DATABASE_URL = "postgresql+psycopg2://" + DATABASE_URL[len("postgres://"):]
+elif DATABASE_URL.startswith("postgresql://"):
+    # Keep the driver explicit: SQLAlchemy 2.1 defaults to psycopg (v3), while
+    # the production requirements install psycopg2-binary.
+    DATABASE_URL = "postgresql+psycopg2://" + DATABASE_URL[len("postgresql://"):]
 SECRET_KEY = os.getenv("SECRET_KEY")
 if DATABASE_URL.startswith("postgresql") and not SECRET_KEY:
     raise RuntimeError("SECRET_KEY must be set when using PostgreSQL")
